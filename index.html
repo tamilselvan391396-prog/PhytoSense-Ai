@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#145c3d">
+  <meta name="description" content="PhytoSense AI - crop health and insect sound screening">
+  <title>PhytoSense AI | Crop Intelligence</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🌱</div>
+      <div><strong>PhytoSense <span>AI</span></strong><small>FIELD CROP INTELLIGENCE</small></div>
+    </div>
+    <div class="status"><i></i> MOBILE FIELD LAB</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SMART FARMING • HEALTHIER CROPS</p>
+        <h1>Understand your<br><em>crop better.</em></h1>
+        <p>Check plant symptoms with a photo and investigate possible insect activity with a field recording.</p>
+        <div class="hero-tags"><span>📷 Plant scan</span><span>🎙️ Insect audio</span><span>📱 Mobile-ready</span></div>
+      </div>
+      <div class="hero-plant" aria-hidden="true">🌿</div>
+    </section>
+
+    <section class="notice">
+      <b>Research prototype</b>
+      <span>Results are screening guidance, not a confirmed diagnosis. Confirm suspected disorders with an agricultural expert or lab test.</span>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">CHOOSE A SCAN</p><h2>What would you like to check?</h2></div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" id="plantTab" role="tab" aria-selected="true" data-panel="plantPanel">🌱 Plant health</button>
+      <button class="tab" id="soundTab" role="tab" aria-selected="false" data-panel="soundPanel">🎧 Insect sound</button>
+    </div>
+
+    <section class="panel active" id="plantPanel">
+      <div class="card">
+        <div class="card-title"><div class="round-icon">📸</div><div><h3>Plant photo analysis</h3><p>Take a clear photo or choose one from your phone.</p></div></div>
+        <label class="field-label" for="cropType">Select crop</label>
+        <select id="cropType">
+          <option value="unknown">Not sure / Other crop</option>
+          <option value="tomato">Tomato</option>
+          <option value="paddy">Paddy / Rice</option>
+          <option value="banana">Banana</option>
+          <option value="chilli">Chilli</option>
+          <option value="cotton">Cotton</option>
+        </select>
+        <div class="upload-box" id="plantDrop">
+          <div class="upload-symbol">🌿</div>
+          <strong>Capture or upload a leaf image</strong>
+          <small>Use good daylight. Keep one affected leaf in focus.</small>
+          <div class="action-row">
+            <label class="btn primary" for="plantCamera">📷 Take photo</label>
+            <label class="btn secondary" for="plantFile">🖼️ Choose image</label>
+          </div>
+          <input id="plantCamera" type="file" accept="image/*" capture="environment" hidden>
+          <input id="plantFile" type="file" accept="image/*" hidden>
+        </div>
+        <div class="preview-wrap hidden" id="plantPreviewWrap">
+          <img id="plantPreview" alt="Selected plant preview">
+          <button class="remove-btn" id="removePlant" type="button">Remove photo</button>
+        </div>
+        <button class="btn primary full" id="analyzePlant" disabled>Analyze plant <span>→</span></button>
+        <p class="hint">Tip: Photograph both the whole plant and a close-up of the affected leaf when possible.</p>
+      </div>
+      <div class="result-card hidden" id="plantResult" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="soundPanel">
+      <div class="card">
+        <div class="card-title"><div class="round-icon">🎙️</div><div><h3>Insect sound screening</h3><p>Record sounds near the crop or upload an audio clip.</p></div></div>
+        <label class="field-label" for="soundCrop">Crop / field type</label>
+        <select id="soundCrop">
+          <option value="unknown">Not sure / Other crop</option>
+          <option value="paddy">Paddy / Rice</option>
+          <option value="banana">Banana</option>
+          <option value="tomato">Tomato</option>
+          <option value="stored-grain">Stored grains</option>
+        </select>
+        <div class="record-box">
+          <div class="mic-orb" id="micOrb">🎙️</div>
+          <strong id="recordState">Ready to listen</strong>
+          <small id="recordTimer">Record up to 20 seconds</small>
+          <button class="btn primary" id="recordBtn" type="button">Start recording</button>
+          <div class="wave" id="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="divider"><span>OR UPLOAD AN AUDIO CLIP</span></div>
+        <label class="btn secondary full" for="audioFile">🎵 Choose audio file</label>
+        <input id="audioFile" type="file" accept="audio/*" hidden>
+        <div id="audioName" class="file-name hidden"></div>
+        <audio id="audioPreview" controls class="audio-preview hidden"></audio>
+        <button class="btn primary full" id="analyzeSound" disabled>Analyze insect sound <span>→</span></button>
+        <p class="hint">Record close to the suspected activity, away from people, vehicles and wind. Do not disturb or handle insects.</p>
+      </div>
+      <div class="result-card hidden" id="soundResult" aria-live="polite"></div>
+    </section>
+
+    <section class="how">
+      <p class="eyebrow">HOW IT WORKS</p><h2>Two signals. One field assistant.</h2>
+      <div class="how-grid">
+        <div><span>01</span><b>Capture</b><small>Plant photo or field audio</small></div>
+        <div><span>02</span><b>Analyze</b><small>AI model checks patterns</small></div>
+        <div><span>03</span><b>Understand</b><small>Possible cause and next steps</small></div>
+      </div>
+    </section>
+
+    <section class="settings-card" id="connectionSettings">
+      <button class="settings-toggle" id="settingsToggle" type="button">⚙️ Connect cloud AI backend <span>＋</span></button>
+      <div class="settings-body hidden" id="settingsBody">
+        <label class="field-label" for="apiUrl">Render backend URL</label>
+        <input id="apiUrl" type="url" placeholder="https://your-service.onrender.com" autocomplete="url">
+        <div class="settings-actions">
+          <button class="btn primary" id="saveApiUrl" type="button">Save connection</button>
+          <button class="btn secondary" id="testApiUrl" type="button">Test connection</button>
+        </div>
+        <small id="connectionStatus">Your Gemini API key stays on the backend. Never paste it into this website.</small>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-brand">🌱 PhytoSense AI</div>
+      <p>Built for smarter, evidence-led crop monitoring.</p>
+      <small>ThunderBoltz • Online AI screening prototype</small>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

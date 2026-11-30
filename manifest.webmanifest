@@ -1,0 +1,16 @@
+{
+  "name": "PhytoSense AI",
+  "short_name": "PhytoSense",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7faf5",
+  "theme_color": "#145c3d",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
